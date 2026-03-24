@@ -1,0 +1,240 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<body>-->
+
+<!--<h2>Form</h2>-->
+
+<!--<form th:action="@{/save}" th:object="${product}" method="post">-->
+<!--    <input type="hidden" th:field="*{productId}" />-->
+
+<!--    ProName: <input type="text" th:field="*{proName}" /><br/>-->
+<!--    Order: <input type="number" th:field="*{order}" /><br/>-->
+
+<!--    Active:-->
+<!--    <input type="radio" th:field="*{isActive}" value="true"/> Yes-->
+<!--    <input type="radio" th:field="*{isActive}" value="false"/> No-->
+<!--    <br/>-->
+
+<!--    <button type="submit">Save</button>-->
+<!--</form>-->
+
+<!--<hr/>-->
+
+<!--<h2>Product list</h2>-->
+
+<!--<table border="1">-->
+<!--    <tr>-->
+<!--        <th>ID</th>-->
+<!--        <th>ProName</th>-->
+<!--        <th>Order</th>-->
+<!--        <th>Active</th>-->
+<!--        <th>Action</th>-->
+<!--    </tr>-->
+
+<!--    <tr th:each="p : ${list}">-->
+<!--        <td th:text="${p.productId}"></td>-->
+<!--        <td th:text="${p.proName}"></td>-->
+<!--        <td th:text="${p.order}"></td>-->
+<!--        <td th:text="${p.isActive}"></td>-->
+<!--        <td>-->
+<!--            <a th:href="@{'/edit/' + ${p.productId}}">Edit</a>-->
+<!--            <a th:href="@{'/delete/' + ${p.productId}}">Delete</a>-->
+<!--        </td>-->
+<!--    </tr>-->
+<!--</table>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Management</title>
+
+    ```
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f6fa;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        form {
+            width: 420px;
+            margin: 0 auto;
+            padding: 20px 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            width: 120px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"] {
+            flex: 1;
+            padding: 6px 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2f80ed;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #1366d6;
+        }
+
+        hr {
+            margin: 40px 0;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2f80ed;
+            color: white;
+        }
+
+        td {
+            border-top: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+
+        a {
+            text-decoration: none;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        a[href*="edit"] {
+            color: #27ae60;
+        }
+
+        a[href*="delete"] {
+            color: #e74c3c;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+<h2>Product Form</h2>
+
+<form th:action="@{/save}" th:object="${product}" method="post">
+    <input type="hidden" th:field="*{productId}" />
+
+
+    <div class="form-group">
+        <label>ProName:</label>
+        <input type="text" th:field="*{proName}" />
+    </div>
+
+    <div class="form-group">
+        <label>Order:</label>
+        <input type="number" th:field="*{order}" />
+    </div>
+
+    <div class="form-group">
+        <label>Active:</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" th:field="*{isActive}" value="true"/> Yes
+            </label>
+            <label>
+                <input type="radio" th:field="*{isActive}" value="false"/> No
+            </label>
+        </div>
+    </div>
+
+    <button type="submit">Save</button>
+
+
+</form>
+
+<hr/>
+
+<h2>Product List</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ProName</th>
+        <th>Order</th>
+        <th>Active</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+
+    <tbody>
+    <tr th:each="p : ${list}">
+        <td th:text="${p.productId}"></td>
+        <td th:text="${p.proName}"></td>
+        <td th:text="${p.order}"></td>
+        <td th:text="${p.isActive}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${p.productId}}">Edit</a>
+            <a th:href="@{'/delete/' + ${p.productId}}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+
+
+</table>
+
+</body>
+</html>
